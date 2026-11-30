@@ -108,7 +108,8 @@ meet the thumb; the wrist stays neutral and the other fingers stay extended.
 
 ## License
 
-- Code: `<choose a license, e.g. MIT>`
+- Code employed for the Kapandji evaluation was authored by the thesis author, João Luiz Machado Junior, and is freely distributed under the MIT license
+   
 - The DexHand design is licensed by its authors under
   [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). If you publish the
   model (`DexHand.xml`) or the meshes, which are derived from it, they must keep that license
