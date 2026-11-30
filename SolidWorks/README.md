@@ -10,7 +10,7 @@ rebuilt for the undergraduate thesis *A study of biomimicry applied to robotic h
 | Path | Contents |
 |---|---|
 | `Part files/` | Pack and Go folder with the top-level assembly, `Complete_DexHand.SLDASM`, and every part and subassembly it references |
-                | `Complete_DexHand.STEP` | Neutral export of the complete assembly (geometry only, without mates) |
+| `Complete_DexHand.STEP` | A neutral export of the complete assembly (geometry only, without mates) |
 
 The assembly has 139 components, organized in 24 subassemblies (hand, wrist and forearm).
 
