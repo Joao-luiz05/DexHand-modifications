@@ -19,6 +19,7 @@ Simulations also make it possible to evaluate the mechanism before committing to
 ## Page outline
 
 * `License` - license of the DexHand design (CC BY-NC-SA 4.0), which also applies to the model derived from it
+* `SolidWorks/` - the complete SolidWorks assembly of the DexHand, rebuilt with all its mates, from which the MuJoCo model was generated
 * `MuJoCo/` - simulations of the DexHand in [MuJoCo](https://mujoco.org)
   * `DexHand_model/` - the MJCF model of the hand (`mjcf/DexHand.xml`) and its meshes, built from a SolidWorks assembly of the DexHand and corrected as described in Chapter 4 of the thesis
   * `Kapandji tests/` - scripts that place the ten target points of the Kapandji test of thumb opposition on the model and record, in the MuJoCo viewer, which ones the thumb reaches
