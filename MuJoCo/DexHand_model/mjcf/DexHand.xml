@@ -1,0 +1,374 @@
+<mujoco model="DexHand_browser_extractor">
+  <compiler angle="radian" autolimits="true" meshdir="assets" />
+  <option gravity="0 0 -9.81" timestep="0.001" integrator="implicitfast" />
+  <default>
+    <!-- Robot geoms: contype 2, conaffinity 3 (bits 1 and 2).
+         robot-robot:  2 & 3 = 2 -> collide (self-collision enabled)
+         robot-ground: ground contype 1 & robot conaffinity 3 = 1 -> collide
+         Visual geoms keep contype="0" conaffinity="0" and never collide. -->
+    <geom contype="2" conaffinity="3" />
+  </default>
+  <asset>
+    <mesh name="Forearm_DexHand_browser_extractor_1_0" file="Forearm_DexHand_browser_extractor_1_0.stl" />
+    <mesh name="Forearm_DexHand_browser_extractor_1_1" file="Forearm_DexHand_browser_extractor_1_1.stl" />
+    <mesh name="Forearm_DexHand_browser_extractor_1_2" file="Forearm_DexHand_browser_extractor_1_2.stl" />
+    <mesh name="Wrist_lower_DexHand_browser_extractor_1_3" file="Wrist_lower_DexHand_browser_extractor_1_3.stl" />
+    <mesh name="Wrist_lower_DexHand_browser_extractor_1_4" file="Wrist_lower_DexHand_browser_extractor_1_4.stl" />
+    <mesh name="Wrist_upper_DexHand_browser_extractor_1_5" file="Wrist_upper_DexHand_browser_extractor_1_5.stl" />
+    <mesh name="Wrist_upper_DexHand_browser_extractor_1_6" file="Wrist_upper_DexHand_browser_extractor_1_6.stl" />
+    <mesh name="Wrist_upper_DexHand_browser_extractor_1_7" file="Wrist_upper_DexHand_browser_extractor_1_7.stl" />
+    <mesh name="Pinky_bulk_DexHand_browser_extractor_1_8" file="Pinky_bulk_DexHand_browser_extractor_1_8.stl" />
+    <mesh name="Pinky_bulk_DexHand_browser_extractor_1_9" file="Pinky_bulk_DexHand_browser_extractor_1_9.stl" />
+    <mesh name="Pinky_bulk_DexHand_browser_extractor_1_10" file="Pinky_bulk_DexHand_browser_extractor_1_10.stl" />
+    <mesh name="Pinky_knuckle_DexHand_browser_extractor_1_11" file="Pinky_knuckle_DexHand_browser_extractor_1_11.stl" />
+    <mesh name="Pinky_knuckle_DexHand_browser_extractor_1_12" file="Pinky_knuckle_DexHand_browser_extractor_1_12.stl" />
+    <mesh name="Pinky_knuckle_DexHand_browser_extractor_1_13" file="Pinky_knuckle_DexHand_browser_extractor_1_13.stl" />
+    <mesh name="Pinky_plp_DexHand_browser_extractor_1_14" file="Pinky_plp_DexHand_browser_extractor_1_14.stl" />
+    <mesh name="Pinky_plp_DexHand_browser_extractor_1_15" file="Pinky_plp_DexHand_browser_extractor_1_15.stl" />
+    <mesh name="Pinky_plp_DexHand_browser_extractor_1_16" file="Pinky_plp_DexHand_browser_extractor_1_16.stl" />
+    <mesh name="Pinky_mlp_1_17" file="Pinky_mlp_1_17.stl" />
+    <mesh name="Pinky_mlp_1_18" file="Pinky_mlp_1_18.stl" />
+    <mesh name="Pinky_tip_DexHand_browser_extractor_1_19" file="Pinky_tip_DexHand_browser_extractor_1_19.stl" />
+    <mesh name="Pinky_tip_DexHand_browser_extractor_1_20" file="Pinky_tip_DexHand_browser_extractor_1_20.stl" />
+    <mesh name="Pinky_tip_DexHand_browser_extractor_1_21" file="Pinky_tip_DexHand_browser_extractor_1_21.stl" />
+    <mesh name="Ring_bulk_DexHand_browser_extractor_1_22" file="Ring_bulk_DexHand_browser_extractor_1_22.stl" />
+    <mesh name="Ring_bulk_DexHand_browser_extractor_1_23" file="Ring_bulk_DexHand_browser_extractor_1_23.stl" />
+    <mesh name="Ring_bulk_DexHand_browser_extractor_1_24" file="Ring_bulk_DexHand_browser_extractor_1_24.stl" />
+    <mesh name="Middle_bulk_DexHand_browser_extractor_1_25" file="Middle_bulk_DexHand_browser_extractor_1_25.stl" />
+    <mesh name="Middle_bulk_DexHand_browser_extractor_1_26" file="Middle_bulk_DexHand_browser_extractor_1_26.stl" />
+    <mesh name="Middle_bulk_DexHand_browser_extractor_1_27" file="Middle_bulk_DexHand_browser_extractor_1_27.stl" />
+    <mesh name="Middle_knuckle_DexHand_browser_extractor_1_28" file="Middle_knuckle_DexHand_browser_extractor_1_28.stl" />
+    <mesh name="Middle_knuckle_DexHand_browser_extractor_1_29" file="Middle_knuckle_DexHand_browser_extractor_1_29.stl" />
+    <mesh name="Middle_knuckle_DexHand_browser_extractor_1_30" file="Middle_knuckle_DexHand_browser_extractor_1_30.stl" />
+    <mesh name="Middle_plp_DexHand_browser_extractor_1_31" file="Middle_plp_DexHand_browser_extractor_1_31.stl" />
+    <mesh name="Middle_plp_DexHand_browser_extractor_1_32" file="Middle_plp_DexHand_browser_extractor_1_32.stl" />
+    <mesh name="Middle_plp_DexHand_browser_extractor_1_33" file="Middle_plp_DexHand_browser_extractor_1_33.stl" />
+    <mesh name="Middle_mlp_1_34" file="Middle_mlp_1_34.stl" />
+    <mesh name="Middle_mlp_1_35" file="Middle_mlp_1_35.stl" />
+    <mesh name="Middle_tip_DexHand_browser_extractor_1_36" file="Middle_tip_DexHand_browser_extractor_1_36.stl" />
+    <mesh name="Middle_tip_DexHand_browser_extractor_1_37" file="Middle_tip_DexHand_browser_extractor_1_37.stl" />
+    <mesh name="Middle_tip_DexHand_browser_extractor_1_38" file="Middle_tip_DexHand_browser_extractor_1_38.stl" />
+    <mesh name="cmc_b_DexHand_browser_extractor_1_39" file="cmc_b_DexHand_browser_extractor_1_39.stl" />
+    <mesh name="cmc_b_DexHand_browser_extractor_1_40" file="cmc_b_DexHand_browser_extractor_1_40.stl" />
+    <mesh name="cmc_b_DexHand_browser_extractor_1_41" file="cmc_b_DexHand_browser_extractor_1_41.stl" />
+    <mesh name="cmc_a_DexHand_browser_extractor_1_42" file="cmc_a_DexHand_browser_extractor_1_42.stl" />
+    <mesh name="cmc_a_DexHand_browser_extractor_1_43" file="cmc_a_DexHand_browser_extractor_1_43.stl" />
+    <mesh name="cmc_a_DexHand_browser_extractor_1_44" file="cmc_a_DexHand_browser_extractor_1_44.stl" />
+    <mesh name="Thumb_plp_DexHand_browser_extractor_1_45" file="Thumb_plp_DexHand_browser_extractor_1_45.stl" />
+    <mesh name="Thumb_plp_DexHand_browser_extractor_1_46" file="Thumb_plp_DexHand_browser_extractor_1_46.stl" />
+    <mesh name="Thumb_plp_DexHand_browser_extractor_1_47" file="Thumb_plp_DexHand_browser_extractor_1_47.stl" />
+    <mesh name="Thumb_mlp_DexHand_browser_extractor_1_48" file="Thumb_mlp_DexHand_browser_extractor_1_48.stl" />
+    <mesh name="Thumb_mlp_DexHand_browser_extractor_1_49" file="Thumb_mlp_DexHand_browser_extractor_1_49.stl" />
+    <mesh name="Thumb_tip_DexHand_browser_extractor_1_50" file="Thumb_tip_DexHand_browser_extractor_1_50.stl" />
+    <mesh name="Thumb_tip_DexHand_browser_extractor_1_51" file="Thumb_tip_DexHand_browser_extractor_1_51.stl" />
+    <mesh name="Thumb_tip_DexHand_browser_extractor_1_52" file="Thumb_tip_DexHand_browser_extractor_1_52.stl" />
+    <mesh name="Index_bulk_DexHand_browser_extractor_1_53" file="Index_bulk_DexHand_browser_extractor_1_53.stl" />
+    <mesh name="Index_bulk_DexHand_browser_extractor_1_54" file="Index_bulk_DexHand_browser_extractor_1_54.stl" />
+    <mesh name="Index_bulk_DexHand_browser_extractor_1_55" file="Index_bulk_DexHand_browser_extractor_1_55.stl" />
+    <mesh name="Index_knuckle_DexHand_browser_extractor_1_56" file="Index_knuckle_DexHand_browser_extractor_1_56.stl" />
+    <mesh name="Index_knuckle_DexHand_browser_extractor_1_57" file="Index_knuckle_DexHand_browser_extractor_1_57.stl" />
+    <mesh name="Index_knuckle_DexHand_browser_extractor_1_58" file="Index_knuckle_DexHand_browser_extractor_1_58.stl" />
+    <mesh name="Index_plp_DexHand_browser_extractor_1_59" file="Index_plp_DexHand_browser_extractor_1_59.stl" />
+    <mesh name="Index_plp_DexHand_browser_extractor_1_60" file="Index_plp_DexHand_browser_extractor_1_60.stl" />
+    <mesh name="Index_plp_DexHand_browser_extractor_1_61" file="Index_plp_DexHand_browser_extractor_1_61.stl" />
+    <mesh name="Index_mlp_1_62" file="Index_mlp_1_62.stl" />
+    <mesh name="Index_mlp_1_63" file="Index_mlp_1_63.stl" />
+    <mesh name="Index_tip_DexHand_browser_extractor_1_64" file="Index_tip_DexHand_browser_extractor_1_64.stl" />
+    <mesh name="Index_tip_DexHand_browser_extractor_1_65" file="Index_tip_DexHand_browser_extractor_1_65.stl" />
+    <mesh name="Index_tip_DexHand_browser_extractor_1_66" file="Index_tip_DexHand_browser_extractor_1_66.stl" />
+    <mesh name="Ring_knuckle_DexHand_browser_extractor_1_67" file="Ring_knuckle_DexHand_browser_extractor_1_67.stl" />
+    <mesh name="Ring_knuckle_DexHand_browser_extractor_1_68" file="Ring_knuckle_DexHand_browser_extractor_1_68.stl" />
+    <mesh name="Ring_knuckle_DexHand_browser_extractor_1_69" file="Ring_knuckle_DexHand_browser_extractor_1_69.stl" />
+    <mesh name="Ring_plp_DexHand_browser_extractor_1_70" file="Ring_plp_DexHand_browser_extractor_1_70.stl" />
+    <mesh name="Ring_plp_DexHand_browser_extractor_1_71" file="Ring_plp_DexHand_browser_extractor_1_71.stl" />
+    <mesh name="Ring_plp_DexHand_browser_extractor_1_72" file="Ring_plp_DexHand_browser_extractor_1_72.stl" />
+    <mesh name="Ring_mlp_1_73" file="Ring_mlp_1_73.stl" />
+    <mesh name="Ring_mlp_1_74" file="Ring_mlp_1_74.stl" />
+    <mesh name="Ring_tip_DexHand_browser_extractor_1_75" file="Ring_tip_DexHand_browser_extractor_1_75.stl" />
+    <mesh name="Ring_tip_DexHand_browser_extractor_1_76" file="Ring_tip_DexHand_browser_extractor_1_76.stl" />
+    <mesh name="Ring_tip_DexHand_browser_extractor_1_77" file="Ring_tip_DexHand_browser_extractor_1_77.stl" />
+  </asset>
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" directional="true" />
+    <geom name="ground" type="plane" size="5 5 0.1" contype="1" conaffinity="1" rgba="0.8 0.8 0.8 1" />
+    <body name="base_link" pos="0 0 0.179891706">
+      <!-- <freejoint name="floating_base" /> -->
+      <inertial pos="0.00808013392 -0.0134962065 -0.0609860411" mass="0.286854" diaginertia="0.000191778598 0.000923651904 0.0010276665" quat="0.67062396 -0.00494535198 0.741769101 0.00420096327" />
+      <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Forearm_DexHand_browser_extractor_1_0" rgba="0.494117647 0.494117647 0.494117647 1" name="base_link_visual0" />
+      <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Forearm_DexHand_browser_extractor_1_1" rgba="1 1 1 1" name="base_link_visual1" />
+      <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Forearm_DexHand_browser_extractor_1_2" rgba="0.4 0.4 0.4 1" name="base_link_collision0" />
+      <body name="Wrist_lower" pos="-0.00127550053 -0.0340829613 0.0242118898" quat="0.534074889 0.660423581 0.106860059 -0.516900024">
+        <joint name="Wrist_lower_pitch" pos="0 0 0" axis="-0.41675321 -0.44227589 -0.79417177" type="hinge" range="-0.523598776 0.523598776" armature="0.00612" damping="0.15" />
+        <inertial pos="-0.0266861486 0.00178224281 -0.012172058" mass="0.0519884" diaginertia="1.85717487e-05 2.11485931e-05 2.20562583e-05" quat="-0.0366211304 -0.538792189 0.358609686 0.761420358" />
+        <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Wrist_lower_DexHand_browser_extractor_1_3" rgba="0.494117647 0.494117647 0.494117647 1" name="Wrist_lower_visual0" />
+        <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Wrist_lower_DexHand_browser_extractor_1_4" rgba="0.4 0.4 0.4 1" name="Wrist_lower_collision0" />
+        <body name="Wrist_upper" pos="-0.0299897896 0.0126913255 -0.0165137147" quat="1 0 0 0">
+          <joint name="Wrist_upper_yaw" pos="0 0 0" axis="-0.31743027 -0.74785226 0.58305662" type="hinge" range="-0.436332313 0.436332313" armature="0.00458" damping="0.15" />
+          <inertial pos="-0.00646105474 -0.00584003487 0.00647960648" mass="0.0415739" diaginertia="6.91357368e-06 6.94090016e-06 7.90973617e-06" quat="0.835152915 0.455950572 -0.0229567911 -0.306759955" />
+          <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Wrist_upper_DexHand_browser_extractor_1_5" rgba="0.494117647 0.494117647 0.494117647 1" name="Wrist_upper_visual0" />
+          <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Wrist_upper_DexHand_browser_extractor_1_6" rgba="0.776470588 0.756862745 0.733333333 1" name="Wrist_upper_visual1" />
+          <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Wrist_upper_DexHand_browser_extractor_1_7" rgba="0.4 0.4 0.4 1" name="Wrist_upper_collision0" />
+          <body name="Pinky_bulk" pos="-0.0338263917 -0.00887414591 -0.0123042439" quat="1 0 0 0">
+            <joint name="Wrist_upper_pitch_4" pos="0 0 0" axis="0.386841192 0.459246432 0.799654054" type="hinge" range="-0.261799388 0.523598776" armature="0.000734" damping="0.0528" />
+            <inertial pos="-0.0318602517 0.0120123693 0.00169124576" mass="0.0312554" diaginertia="2.69964319e-06 2.1768019e-05 2.26651878e-05" quat="0.884097897 -0.41315515 0.0562037372 -0.210985475" />
+            <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_bulk_DexHand_browser_extractor_1_8" rgba="0.494117647 0.494117647 0.494117647 1" name="Pinky_bulk_visual0" />
+            <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_bulk_DexHand_browser_extractor_1_9" rgba="1 1 1 1" name="Pinky_bulk_visual1" />
+            <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Pinky_bulk_DexHand_browser_extractor_1_10" rgba="0.4 0.4 0.4 1" name="Pinky_bulk_collision0" />
+            <body name="Pinky_knuckle_1" pos="-0.0711022956 0.0357199206 -0.000152909643" quat="1 0 0 0">
+              <joint name="Pinky_yaw" pos="0 0 0" axis="0.281346031 0.617503962 -0.734529283" type="hinge" range="-0.436332313 0.436332313" armature="0.000172" damping="0.0105" />
+              <inertial pos="-0.00328516656 -0.00343671323 0.00500478386" mass="0.00630767" diaginertia="2.15322955e-07 2.58172083e-07 3.10480961e-07" quat="0.61771642 0.109134573 -0.662541804 -0.409334127" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_knuckle_DexHand_browser_extractor_1_11" rgba="0.494117647 0.494117647 0.494117647 1" name="Pinky_knuckle_1_visual0" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_knuckle_DexHand_browser_extractor_1_12" rgba="0.776470588 0.756862745 0.733333333 1" name="Pinky_knuckle_1_visual1" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Pinky_knuckle_DexHand_browser_extractor_1_13" rgba="0.4 0.4 0.4 1" name="Pinky_knuckle_1_collision0" />
+              <body name="Pinky_plp" pos="-0.00581082639 -0.00306459281 0.00540856428" quat="1 0 0 0">
+                <joint name="Pinky_pitch" pos="0 0 0" axis="-0.361101448 -0.641058246 -0.677237086" type="hinge" range="-1.3962634 0.174532925" armature="0.000156" damping="0.0094" />
+                <inertial pos="-0.0209763848 0.0135017381 -0.0015958892" mass="0.0086371" diaginertia="2.41252876e-07 1.86290563e-06 1.8779065e-06" quat="0.904520892 0.362556684 -0.0487174291 -0.219137441" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_plp_DexHand_browser_extractor_1_14" rgba="0.494117647 0.494117647 0.494117647 1" name="Pinky_plp_visual0" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_plp_DexHand_browser_extractor_1_15" rgba="0.776470588 0.756862745 0.733333333 1" name="Pinky_plp_visual1" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Pinky_plp_DexHand_browser_extractor_1_16" rgba="0.4 0.4 0.4 1" name="Pinky_plp_collision0" />
+                <body name="Pinky_mlp" pos="-0.0360158786 0.0189250635 0.000994212807" quat="1 0 0 0">
+                  <joint name="Pinky_knuckle" ref="-0.069" pos="0 0 0" axis="-0.361101448 -0.641058246 -0.677237086" type="hinge" range="-1.3962634 0.174532925" armature="4.08e-05" damping="0.00224" />
+                  <inertial pos="-0.0117513844 0.00569175347 0.00087809795" mass="0.00206685" diaginertia="5.08982312e-08 8.25058511e-08 8.32046177e-08" quat="0.899143858 0.34699728 -0.109695714 -0.243105041" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_mlp_1_17" rgba="0.494117647 0.494117647 0.494117647 1" name="Pinky_mlp_visual0" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Pinky_mlp_1_18" rgba="0.4 0.4 0.4 1" name="Pinky_mlp_collision0" />
+                  <body name="Pinky_tip" pos="-0.0243648162 0.0114296687 0.00217218898" quat="1 0 0 0">
+                    <joint name="Pinky_tip" ref="0.169" pos="0 0 0" axis="-0.361101448 -0.641058246 -0.677237086" type="hinge" range="-1.3962634 0.174532925" armature="4.08e-05" damping="0.00224" />
+                    <inertial pos="-0.00226239069 0.00171920783 -0.000125746327" mass="0.00388363" diaginertia="7.36749751e-08 1.48376107e-07 1.66322218e-07" quat="0.904441859 0.3621991 -0.0501777262 -0.219724671" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_tip_DexHand_browser_extractor_1_19" rgba="0.494117647 0.494117647 0.494117647 1" name="Pinky_tip_visual0" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Pinky_tip_DexHand_browser_extractor_1_20" rgba="0.776470588 0.756862745 0.733333333 1" name="Pinky_tip_visual1" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Pinky_tip_DexHand_browser_extractor_1_21" rgba="0.4 0.4 0.4 1" name="Pinky_tip_collision0" />
+                    <geom name="Pinky_tip_toe" type="sphere" size="0.00209415765" pos="0.00140497219 -0.00388064211 -0.00216654216" group="3" rgba="0.1 0.1 0.1 1" />
+                    <site name="Pinky_tip" pos="0.00307378229 -0.00512658083 -0.00238610044" size="0.005" group="4" rgba="1 0 0 1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="Ring_bulk" pos="-0.0260895679 0.000310782769 0.00368883719" quat="1 0 0 0">
+            <joint name="Wrist_upper_pitch_3" pos="0 0 0" axis="0.386841192 0.459246432 0.799654054" type="hinge" range="-0.261799388 0.523598776" armature="0.00377" damping="0.286" />
+            <inertial pos="-0.0443332086 0.0194091548 0.00158860043" mass="0.0285269" diaginertia="2.37274096e-06 1.65180561e-05 1.71646329e-05" quat="0.879797053 -0.393051019 0.0914324158 -0.251213367" />
+            <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_bulk_DexHand_browser_extractor_1_22" rgba="0.494117647 0.494117647 0.494117647 1" name="Ring_bulk_visual0" />
+            <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_bulk_DexHand_browser_extractor_1_23" rgba="1 1 1 1" name="Ring_bulk_visual1" />
+            <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Ring_bulk_DexHand_browser_extractor_1_24" rgba="0.4 0.4 0.4 1" name="Ring_bulk_collision0" />
+            <body name="Middle_bulk" pos="0.00232104714 0.00275547861 0.00479792433" quat="1 0 0 0">
+              <joint name="Wrist_upper_pitch_2" pos="0 0 0" axis="0.386841192 0.459246432 0.799654054" type="hinge" range="-0.261799388 0.523598776" armature="0.0013" damping="0.102" />
+              <inertial pos="-0.0266999229 0.0179187276 0.0184312567" mass="0.0502376" diaginertia="1.07593408e-05 4.53844178e-05 5.24580414e-05" quat="0.954885594 0.0266213217 0.165382945 -0.245220899" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_bulk_DexHand_browser_extractor_1_25" rgba="0.494117647 0.494117647 0.494117647 1" name="Middle_bulk_visual0" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_bulk_DexHand_browser_extractor_1_26" rgba="1 1 1 1" name="Middle_bulk_visual1" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Middle_bulk_DexHand_browser_extractor_1_27" rgba="0.4 0.4 0.4 1" name="Middle_bulk_collision0" />
+              <body name="Middle_knuckle_1" pos="-0.0717008657 0.0552763893 0.0129448021" quat="1 0 0 0">
+                <joint name="Middle_yaw" pos="0 0 0" axis="0.38009932 0.710663171 -0.59201551" type="hinge" range="-0.436332313 0.436332313" armature="0.000241" damping="0.0152" />
+                <inertial pos="-0.00443230015 -0.00499617085 0.00504598945" mass="0.00630767" diaginertia="2.15323356e-07 2.58172497e-07 3.10481147e-07" quat="0.568517841 0.137595268 -0.634011819 -0.505849801" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_knuckle_DexHand_browser_extractor_1_28" rgba="0.494117647 0.494117647 0.494117647 1" name="Middle_knuckle_1_visual0" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_knuckle_DexHand_browser_extractor_1_29" rgba="0.776470588 0.756862745 0.733333333 1" name="Middle_knuckle_1_visual1" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Middle_knuckle_DexHand_browser_extractor_1_30" rgba="0.4 0.4 0.4 1" name="Middle_knuckle_1_collision0" />
+                <body name="Middle_plp" pos="-0.00682886684 -0.00431647512 0.00563632609" quat="1 0 0 0">
+                  <joint name="Middle_pitch" pos="0 0 0" axis="-0.400702118 -0.450357038 -0.797882417" type="hinge" range="-1.3962634 0.174532925" armature="0.000222" damping="0.0139" />
+                  <inertial pos="-0.0217894007 0.0180233766 0.00076982233" mass="0.0107487" diaginertia="3.37356806e-07 2.94414734e-06 2.99388586e-06" quat="0.84910125 0.449185639 -0.0648789363 -0.270277731" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_plp_DexHand_browser_extractor_1_31" rgba="0.494117647 0.494117647 0.494117647 1" name="Middle_plp_visual0" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_plp_DexHand_browser_extractor_1_32" rgba="0.776470588 0.756862745 0.733333333 1" name="Middle_plp_visual1" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Middle_plp_DexHand_browser_extractor_1_33" rgba="0.4 0.4 0.4 1" name="Middle_plp_collision0" />
+                  <body name="Middle_mlp" pos="-0.0390695896 0.0265093244 0.0044074248" quat="1 0 0 0">
+                    <joint name="Middle_knuckle" ref="-0.068" pos="0 0 0" axis="-0.400702118 -0.450357038 -0.797882417" type="hinge" range="-1.3962634 0.174532925" armature="6.01e-05" damping="0.00336" />
+                    <inertial pos="-0.0132490593 0.00717646687 0.00260257686" mass="0.00313098" diaginertia="8.72286266e-08 1.70114871e-07 1.84601502e-07" quat="0.849134451 0.449157385 -0.0647284239 -0.270256469" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_mlp_1_34" rgba="0.494117647 0.494117647 0.494117647 1" name="Middle_mlp_visual0" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Middle_mlp_1_35" rgba="0.4 0.4 0.4 1" name="Middle_mlp_collision0" />
+                    <body name="Middle_tip" pos="-0.0248643399 0.0172480722 0.0108981009" quat="1 0 0 0">
+                      <joint name="Middle_tip" ref="0.142" pos="0 0 0" axis="-0.400702118 -0.450357038 -0.797882417" type="hinge" range="-1.3962634 0.174532925" armature="6.01e-05" damping="0.00336" />
+                      <inertial pos="-0.00582134931 -0.000218314565 -0.00484915799" mass="0.00465798" diaginertia="1.08947786e-07 2.41010093e-07 2.84951121e-07" quat="0.382411117 0.420587388 0.760880734 0.312935289" />
+                      <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_tip_DexHand_browser_extractor_1_36" rgba="0.494117647 0.494117647 0.494117647 1" name="Middle_tip_visual0" />
+                      <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Middle_tip_DexHand_browser_extractor_1_37" rgba="0.776470588 0.756862745 0.733333333 1" name="Middle_tip_visual1" />
+                      <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Middle_tip_DexHand_browser_extractor_1_38" rgba="0.4 0.4 0.4 1" name="Middle_tip_collision0" />
+                      <geom name="Middle_tip_toe" type="sphere" size="0.00319676674" pos="-0.000944782697 -0.00406910287 -0.00505109058" group="3" rgba="0.1 0.1 0.1 1" />
+                      <site name="Middle_tip" pos="0.00160268389 -0.00597104919 -0.00538624998" size="0.005" group="4" rgba="1 0 0 1" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+              <body name="cmc_b" pos="-0.0130037017 -0.00293202236 0.0335980116" quat="1 0 0 0">
+                <joint name="thumb_yaw" pos="0 0 0" axis="-0.696592341 0.34688994 -0.628033821" type="hinge" range="-0.523598776 0.959931089" armature="0.000354" damping="0.0243" />
+                <inertial pos="0.00758937171 -0.00368785976 0.00626402626" mass="0.00317097" diaginertia="5.53466142e-08 2.28524054e-07 2.37422332e-07" quat="-0.0114517752 0.920958622 -0.184061552 0.343257074" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="cmc_b_DexHand_browser_extractor_1_39" rgba="0.494117647 0.494117647 0.494117647 1" name="cmc_b_visual0" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="cmc_b_DexHand_browser_extractor_1_40" rgba="0.776470588 0.756862745 0.733333333 1" name="cmc_b_visual1" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="cmc_b_DexHand_browser_extractor_1_41" rgba="0.4 0.4 0.4 1" name="cmc_b_collision0" />
+                <body name="cmc_a" pos="0.00890536958 -0.00390555097 0.00468412898" quat="1 0 0 0">
+                  <joint name="thumb_roll" pos="0 0 0" axis="-0.63646 0.10528265 0.76409046" type="hinge" range="-1.13446401 0.610865238" armature="0.000398" damping="0.02" />  <!-- retuned: kp 0.0261 -> 0.25 (worst-case gravity sag was 26 deg) -->
+                  <inertial pos="-0.00511684837 0.000846427569 0.00614294758" mass="0.00512246" diaginertia="1.51315754e-07 1.70864604e-07 2.34863642e-07" quat="-0.302409024 0.68263669 0.596580213 -0.294360292" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="cmc_a_DexHand_browser_extractor_1_42" rgba="0.494117647 0.494117647 0.494117647 1" name="cmc_a_visual0" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="cmc_a_DexHand_browser_extractor_1_43" rgba="0.776470588 0.756862745 0.733333333 1" name="cmc_a_visual1" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="cmc_a_DexHand_browser_extractor_1_44" rgba="0.4 0.4 0.4 1" name="cmc_a_collision0" />
+                  <body name="Thumb_plp" pos="-0.00700128569 0.00115615929 0.00840507574" quat="1 0 0 0">
+                    <joint name="thumb_pitch" pos="0 0 0" axis="0.11488794 0.992529461 -0.04106131" type="hinge" range="-1.30899694 -0.0174532925" armature="0.000312" damping="0.021" />
+                    <inertial pos="-0.0159440758 0.00306710905 0.029524563" mass="0.012736" diaginertia="3.85846104e-07 5.45612147e-06 5.49719243e-06" quat="0.0607830629 0.440342842 -0.00704868588 0.895742104" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Thumb_plp_DexHand_browser_extractor_1_45" rgba="0.494117647 0.494117647 0.494117647 1" name="Thumb_plp_visual0" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Thumb_plp_DexHand_browser_extractor_1_46" rgba="0.776470588 0.756862745 0.733333333 1" name="Thumb_plp_visual1" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Thumb_plp_DexHand_browser_extractor_1_47" rgba="0.4 0.4 0.4 1" name="Thumb_plp_collision0" />
+                    <body name="Thumb_mlp" pos="-0.0336408729 0.00614183774 0.0494632136" quat="1 0 0 0">
+                      <joint name="Thumb_knuckle" pos="0 0 0" axis="0.11488794 0.992529461 -0.04106131" type="hinge" range="-1.3962634 0.174532925" armature="9.2e-05" damping="0.00534" />
+                      <inertial pos="-0.0123274847 0.0020377253 0.014785483" mass="0.00401015" diaginertia="1.015668e-07 3.69478665e-07 3.84736536e-07" quat="0.0609584779 0.433533297 -0.00682851571 0.899047449" />
+                      <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Thumb_mlp_DexHand_browser_extractor_1_48" rgba="0.494117647 0.494117647 0.494117647 1" name="Thumb_mlp_visual0" />
+                      <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Thumb_mlp_DexHand_browser_extractor_1_49" rgba="0.4 0.4 0.4 1" name="Thumb_mlp_collision0" />
+                      <body name="Thumb_tip" pos="-0.0269350909 -0.00188128044 0.0301562873" quat="1 0 0 0">
+                        <joint name="Thumb_tip" pos="0 0 0" axis="0.11488794 0.992529461 -0.04106131" type="hinge" range="-1.3962634 0.174532925" armature="9.2e-05" damping="0.00534" />
+                        <inertial pos="-0.00428050108 0.00675979651 0.00529689292" mass="0.00552363" diaginertia="1.15465164e-07 5.36008846e-07 5.7667299e-07" quat="0.936429327 0.000621839509 0.345492796 -0.0611101952" />
+                        <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Thumb_tip_DexHand_browser_extractor_1_50" rgba="0.494117647 0.494117647 0.494117647 1" name="Thumb_tip_visual0" />
+                        <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Thumb_tip_DexHand_browser_extractor_1_51" rgba="0.776470588 0.756862745 0.733333333 1" name="Thumb_tip_visual1" />
+                        <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Thumb_tip_DexHand_browser_extractor_1_52" rgba="0.4 0.4 0.4 1" name="Thumb_tip_collision0" />
+                        <geom name="Thumb_tip_toe" type="sphere" size="0.00176266399" pos="0.00305617291 2.65086487e-06 -0.000476185485" group="3" rgba="0.1 0.1 0.1 1" />
+                        <site name="Thumb_tip" pos="0.00446081954 -0.00104606259 -0.000660988894" size="0.005" group="4" rgba="1 0 0 1" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="Index_bulk" pos="0.0131526004 0.0156143788 0.0271882379" quat="1 0 0 0">
+              <joint name="Wrist_upper_pitch_1" pos="0 0 0" axis="0.386841192 0.459246432 0.799654054" type="hinge" range="-0.261799388 0.523598776" armature="0.000854" damping="0.0644" />
+              <inertial pos="-0.0349541621 0.0218785029 0.00759023642" mass="0.0300816" diaginertia="2.55078636e-06 2.18318252e-05 2.27355884e-05" quat="0.900234262 -0.283010389 0.159758645 -0.289759501" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_bulk_DexHand_browser_extractor_1_53" rgba="0.494117647 0.494117647 0.494117647 1" name="Index_bulk_visual0" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_bulk_DexHand_browser_extractor_1_54" rgba="1 1 1 1" name="Index_bulk_visual1" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Index_bulk_DexHand_browser_extractor_1_55" rgba="0.4 0.4 0.4 1" name="Index_bulk_collision0" />
+              <body name="Index_knuckle_1" pos="-0.0684457377 0.0497131846 0.00952507326" quat="1 0 0 0">
+                <joint name="Index_yaw" pos="0 0 0" axis="0.409882539 0.749441818 -0.519935829" type="hinge" range="-0.436332313 0.436332313" armature="0.000215" damping="0.0134" />
+                <inertial pos="-0.00460549526 -0.0052560878 0.00460781638" mass="0.00630767" diaginertia="2.15323232e-07 2.58172139e-07 3.10480629e-07" quat="0.55336067 0.139109137 -0.59594492 -0.565057757" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_knuckle_DexHand_browser_extractor_1_56" rgba="0.494117647 0.494117647 0.494117647 1" name="Index_knuckle_1_visual0" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_knuckle_DexHand_browser_extractor_1_57" rgba="0.776470588 0.756862745 0.733333333 1" name="Index_knuckle_1_visual1" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Index_knuckle_DexHand_browser_extractor_1_58" rgba="0.4 0.4 0.4 1" name="Index_knuckle_1_collision0" />
+                <body name="Index_plp" pos="-0.00702439954 -0.00456167028 0.005197016" quat="1 0 0 0">
+                  <joint name="Index_pitch" pos="0 0 0" axis="-0.459562121 -0.322708001 -0.827443172" type="hinge" range="-1.3962634 0.174532925" armature="0.000199" damping="0.0123" />
+                  <inertial pos="-0.01833824 0.0199407663 0.00240811031" mass="0.0100489" diaginertia="3.03957985e-07 2.54516656e-06 2.58080045e-06" quat="0.812848873 0.516966549 0.0242013339 -0.267276247" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_plp_DexHand_browser_extractor_1_59" rgba="0.494117647 0.494117647 0.494117647 1" name="Index_plp_visual0" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_plp_DexHand_browser_extractor_1_60" rgba="0.776470588 0.756862745 0.733333333 1" name="Index_plp_visual1" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Index_plp_DexHand_browser_extractor_1_61" rgba="0.4 0.4 0.4 1" name="Index_plp_collision0" />
+                  <body name="Index_mlp" pos="-0.0334088172 0.0296538429 0.00674837241" quat="1 0 0 0">
+                    <joint name="Index_knuckle" ref="-0.083" pos="0 0 0" axis="-0.459562121 -0.322708001 -0.827443172" type="hinge" range="-1.3962634 0.174532925" armature="5.31e-05" damping="0.00295" />
+                    <inertial pos="-0.0113740709 0.00856723625 0.00297297881" mass="0.0027493" diaginertia="7.33997079e-08 1.34895868e-07 1.43579424e-07" quat="0.807121853 0.470109221 -0.0992183083 -0.343085067" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_mlp_1_62" rgba="0.494117647 0.494117647 0.494117647 1" name="Index_mlp_visual0" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Index_mlp_1_63" rgba="0.4 0.4 0.4 1" name="Index_mlp_collision0" />
+                    <body name="Index_tip" pos="-0.0208386051 0.0192505789 0.0115588818" quat="1 0 0 0">
+                      <joint name="Index_tip" ref="0.085" pos="0 0 0" axis="-0.459562121 -0.322708001 -0.827443172" type="hinge" range="-1.3962634 0.174532925" armature="5.31e-05" damping="0.00295" />
+                      <inertial pos="-0.00547051753 0.000599731668 -0.00444687478" mass="0.00438789" diaginertia="9.59046568e-08 2.06663799e-07 2.40819544e-07" quat="0.813017779 0.502067433 -0.0187849127 -0.294240565" />
+                      <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_tip_DexHand_browser_extractor_1_64" rgba="0.494117647 0.494117647 0.494117647 1" name="Index_tip_visual0" />
+                      <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Index_tip_DexHand_browser_extractor_1_65" rgba="0.776470588 0.756862745 0.733333333 1" name="Index_tip_visual1" />
+                      <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Index_tip_DexHand_browser_extractor_1_66" rgba="0.4 0.4 0.4 1" name="Index_tip_collision0" />
+                      <geom name="Index_tip_toe" type="sphere" size="0.00326084334" pos="-0.00125123889 -0.00360150875 -0.00530584365" group="3" rgba="0.1 0.1 0.1 1" />
+                      <site name="Index_tip" pos="0.0013472896 -0.00554157804 -0.00564772104" size="0.005" group="4" rgba="1 0 0 1" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="Ring_knuckle_1" pos="-0.0755217949 0.0445528705 -0.00126847446" quat="1 0 0 0">
+              <joint name="Ring_yaw" pos="0 0 0" axis="0.348012628 0.666340227 -0.659452737" type="hinge" range="-0.436332313 0.436332313" armature="0.000217" damping="0.0135" />
+              <inertial pos="-0.00419550712 -0.00466418829 0.00554184852" mass="0.00630767" diaginertia="2.15323156e-07 2.58172103e-07 3.1048074e-07" quat="0.586990456 0.119328174 -0.650196928 -0.467383082" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_knuckle_DexHand_browser_extractor_1_67" rgba="0.494117647 0.494117647 0.494117647 1" name="Ring_knuckle_1_visual0" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_knuckle_DexHand_browser_extractor_1_68" rgba="0.776470588 0.756862745 0.733333333 1" name="Ring_knuckle_1_visual1" />
+              <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Ring_knuckle_DexHand_browser_extractor_1_69" rgba="0.4 0.4 0.4 1" name="Ring_knuckle_1_collision0" />
+              <body name="Ring_plp" pos="-0.00338745104 0.000359005533 0.0122227775" quat="1 0 0 0">
+                <joint name="Ring_pitch" pos="0 0 0" axis="-0.393530038 -0.534615907 -0.747876956" type="hinge" range="-1.3962634 0.174532925" armature="0.000198" damping="0.0122" />
+                <inertial pos="-0.0247932301 0.0121718455 -0.006886591" mass="0.0100489" diaginertia="3.03957875e-07 2.5451675e-06 2.58080062e-06" quat="0.873536502 0.40906313 -0.065013269 -0.255684593" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_plp_DexHand_browser_extractor_1_70" rgba="0.494117647 0.494117647 0.494117647 1" name="Ring_plp_visual0" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_plp_DexHand_browser_extractor_1_71" rgba="0.776470588 0.756862745 0.733333333 1" name="Ring_plp_visual1" />
+                <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Ring_plp_DexHand_browser_extractor_1_72" rgba="0.4 0.4 0.4 1" name="Ring_plp_collision0" />
+                <body name="Ring_mlp" pos="-0.0388834065 0.0231151792 0.000727453825" quat="1 0 0 0">
+                  <joint name="Ring_knuckle" ref="-0.068" pos="0 0 0" axis="-0.393530038 -0.534615907 -0.747876956" type="hinge" range="-1.3962634 0.174532925" armature="5.32e-05" damping="0.00295" />
+                  <inertial pos="-0.0153063384 0.00311574901 -0.00246648933" mass="0.0027493" diaginertia="7.33998447e-08 1.34895894e-07 1.43579661e-07" quat="0.873612214 0.409010532 -0.0640267043 -0.255758998" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_mlp_1_73" rgba="0.494117647 0.494117647 0.494117647 1" name="Ring_mlp_visual0" />
+                  <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Ring_mlp_1_74" rgba="0.4 0.4 0.4 1" name="Ring_mlp_collision0" />
+                  <body name="Ring_tip" pos="-0.0266694408 0.0128563453 0.00484306853" quat="1 0 0 0">
+                    <joint name="Ring_tip" ref="-0.138" pos="0 0 0" axis="-0.393530038 -0.534615907 -0.747876956" type="hinge" range="-1.3962634 0.174532925" armature="5.32e-05" damping="0.00295" />
+                    <inertial pos="-0.00574055799 -0.00176440255 -0.00374083052" mass="0.00438789" diaginertia="9.59046444e-08 2.06664056e-07 2.40819299e-07" quat="0.69033686 0.474669318 0.539226898 0.0857811732" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_tip_DexHand_browser_extractor_1_75" rgba="0.494117647 0.494117647 0.494117647 1" name="Ring_tip_visual0" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" type="mesh" mesh="Ring_tip_DexHand_browser_extractor_1_76" rgba="0.776470588 0.756862745 0.733333333 1" name="Ring_tip_visual1" />
+                    <geom pos="0 0 0" quat="1 0 0 0" group="3" type="mesh" mesh="Ring_tip_DexHand_browser_extractor_1_77" rgba="0.4 0.4 0.4 1" name="Ring_tip_collision0" />
+                    <geom name="Ring_tip_toe" type="sphere" size="0.00327475504" pos="-0.000779951986 -0.00482522776 -0.00416574377" group="3" rgba="0.1 0.1 0.1 1" />
+                    <site name="Ring_tip" pos="0.00182966258 -0.00677357395 -0.00450907971" size="0.005" group="4" rgba="1 0 0 1" />
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="Origin_global" pos="-0.502276535 1.42266684 0.373679321" quat="0.844637968 0.0893420165 0.441064985 -0.289942039" />
+      <site name="imu_in_body" pos="0 0 0" size="0.005" group="4" rgba="0 1 0 1" />
+    </body>
+  </worldbody>
+  <equality>
+    <joint joint1="Thumb_tip"  joint2="Thumb_knuckle" />
+    <joint joint1="Index_tip" joint2="Index_knuckle" polycoef="-0.168 1 0 0 0" />  <!-- offset = ref_knuckle - ref_tip -->
+    <joint joint1="Middle_tip" joint2="Middle_knuckle" polycoef="-0.210 1 0 0 0" />  <!-- offset = ref_knuckle - ref_tip -->
+    <joint joint1="Ring_tip" joint2="Ring_knuckle" polycoef="0.070 1 0 0 0" />  <!-- offset = ref_knuckle - ref_tip -->
+    <joint joint1="Pinky_tip" joint2="Pinky_knuckle" polycoef="-0.238 1 0 0 0" />  <!-- offset = ref_knuckle - ref_tip -->
+
+    <!-- Rigid palm: Ring_bulk is the master segment -->
+    <joint joint1="Wrist_upper_pitch_4" joint2="Wrist_upper_pitch_3" />  <!-- Pinky follows Ring -->
+    <joint joint1="Wrist_upper_pitch_2" />                               <!-- Middle locked to Ring -->
+    <joint joint1="Wrist_upper_pitch_1" />                               <!-- Index locked to Ring -->
+
+  </equality>
+
+  <contact>
+    <!-- The four palm segments are rigidly coupled by the equality constraints,
+         so contacts between them are meaningless. (Direct parent-child pairs,
+         e.g. Ring_bulk-Middle_bulk, are already excluded by MuJoCo.) -->
+    <exclude body1="Pinky_bulk"  body2="Ring_bulk" />
+    <exclude body1="Pinky_bulk"  body2="Middle_bulk" />
+    <exclude body1="Pinky_bulk"  body2="Index_bulk" />
+    <exclude body1="Middle_bulk" body2="Index_bulk" />
+    <!-- Structural overlaps found by check_contacts.py (in contact at rest and in
+         ~100% of random poses): convex hulls of non-adjacent bodies in the
+         forearm-wrist-palm chain and at the base of the thumb. -->
+    <exclude body1="Wrist_lower" body2="base_link" />
+    <exclude body1="Wrist_upper" body2="base_link" />
+    <exclude body1="Pinky_bulk"  body2="Wrist_lower" />
+    <exclude body1="Ring_bulk"   body2="Wrist_lower" />
+    <exclude body1="Middle_bulk" body2="Wrist_lower" />
+    <exclude body1="Index_bulk"  body2="Wrist_lower" />
+    <exclude body1="Middle_bulk" body2="Wrist_upper" />
+    <exclude body1="Index_bulk"  body2="Wrist_upper" />
+    <exclude body1="Middle_bulk" body2="cmc_a" />
+    <exclude body1="Middle_bulk" body2="Thumb_plp" />
+  </contact>
+
+  <actuator>
+    <!-- Wrist -->
+    <position name="Wrist_lower_pitch_act" joint="Wrist_lower_pitch" kp="6.72" ctrlrange="-0.523598776 0.523598776" forcerange="-10 10" />
+    <position name="Wrist_upper_yaw_act" joint="Wrist_upper_yaw" kp="4.76" ctrlrange="-0.436332313 0.436332313" forcerange="-10 10" />
+    <position name="Wrist_upper_pitch_3_act" joint="Wrist_upper_pitch_3" kp="2.58" ctrlrange="-0.261799388 0.523598776" forcerange="-10 10" />
+    <!-- Palm segments locked/coupled to Wrist_upper_pitch_3 by equality constraints: -->
+    <!-- <position name="Wrist_upper_pitch_1_act" joint="Wrist_upper_pitch_1" kp="0.805" ctrlrange="-0.261799388 0.523598776" forcerange="-10 10" /> -->
+    <!-- <position name="Wrist_upper_pitch_2_act" joint="Wrist_upper_pitch_2" kp="1.28" ctrlrange="-0.261799388 0.523598776" forcerange="-10 10" /> -->
+    <!-- <position name="Wrist_upper_pitch_4_act" joint="Wrist_upper_pitch_4" kp="0.66" ctrlrange="-0.261799388 0.523598776" forcerange="-10 10" /> -->
+    <!-- Thumb -->
+    <position name="thumb_yaw_act" joint="thumb_yaw" kp="0.304" ctrlrange="-0.523598776 0.959931089" forcerange="-10 10" />
+    <position name="thumb_roll_act" joint="thumb_roll" kp="0.25" ctrlrange="-1.13446401 0.610865238" forcerange="-10 10" />
+    <position name="thumb_pitch_act" joint="thumb_pitch" kp="0.262" ctrlrange="-1.30899694 -0.0174532925" forcerange="-10 10" />
+    <position name="Thumb_tip_act" joint="Thumb_tip" kp="0.2" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+    <!-- Index -->
+    <position name="Index_yaw_act" joint="Index_yaw" kp="0.167" ctrlrange="-0.436332313 0.436332313" forcerange="-10 10" />
+    <position name="Index_pitch_act" joint="Index_pitch" kp="0.153" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+    <position name="Index_tip_act" joint="Index_tip" kp="0.2" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+    <!-- Middle -->
+    <position name="Middle_yaw_act" joint="Middle_yaw" kp="0.19" ctrlrange="-0.436332313 0.436332313" forcerange="-10 10" />
+    <position name="Middle_pitch_act" joint="Middle_pitch" kp="0.173" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+    <position name="Middle_tip_act" joint="Middle_tip" kp="0.2" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+    <!-- Ring -->
+    <position name="Ring_yaw_act" joint="Ring_yaw" kp="0.168" ctrlrange="-0.436332313 0.436332313" forcerange="-10 10" />
+    <position name="Ring_pitch_act" joint="Ring_pitch" kp="0.153" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+    <position name="Ring_tip_act" joint="Ring_tip" kp="0.2" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+    <!-- Pinky -->
+    <position name="Pinky_yaw_act" joint="Pinky_yaw" kp="0.131" ctrlrange="-0.436332313 0.436332313" forcerange="-10 10" />
+    <position name="Pinky_pitch_act" joint="Pinky_pitch" kp="0.118" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+    <position name="Pinky_tip_act" joint="Pinky_tip" kp="0.2" ctrlrange="-1.3962634 0.174532925" forcerange="-10 10" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0" />
+  </keyframe>
+  <sensor>
+    <gyro name="imu_ang_vel" site="imu_in_body" />
+    <velocimeter name="imu_lin_vel" site="imu_in_body" />
+    <accelerometer name="imu_lin_acc" site="imu_in_body" />
+    <subtreeangmom name="root_angmom" body="base_link" />
+  </sensor>
+</mujoco>
