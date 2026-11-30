@@ -2,7 +2,7 @@
 
 MuJoCo model exported by sw2robot from the SolidWorks assembly `DexHand_browser_extractor`.
 
-    mjcf/DexHand_browser_extractor.xml   the model
+    mjcf/DexHand.xml   the model
     mjcf/assets/      its binary-STL mesh assets
 
 Load it with:
