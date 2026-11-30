@@ -40,10 +40,14 @@ thumb-roll actuator gain) is described in Chapter 4 of the thesis.
 
 ## Workflow
 
+All commands are run from this folder (`MuJoCo/Kapandji tests`). The model with the targets
+must be written **next to `DexHand.xml`**, in `../DexHand_model/mjcf/`, so that it finds the
+meshes in `assets/`.
+
 ### 1. Check self-collision
 
 ```
-python check_contacts.py DexHand.xml
+python check_contacts.py ../DexHand_model/mjcf/DexHand.xml
 ```
 
 Lists the contacts present in the `home` pose and the body pairs in contact in more than 90%
@@ -54,7 +58,7 @@ again: the rest pose should report **0 self-contact pairs**.
 ### 2. Place the Kapandji targets
 
 ```
-python kapandji_targets.py DexHand.xml -o DexHand_kapandji.xml
+python kapandji_targets.py ../DexHand_model/mjcf/DexHand.xml -o ../DexHand_model/mjcf/DexHand_kapandji.xml
 ```
 
 | Target | Landmark | Placement on the DexHand |
@@ -76,7 +80,7 @@ MuJoCo uses for contacts. The script first prints a sanity check of the palmar d
 ### 3. Run the test
 
 ```
-python kapandji_manual.py DexHand_kapandji.xml
+python kapandji_manual.py ../DexHand_model/mjcf/DexHand_kapandji.xml
 ```
 
 Pose the hand with the sliders of the **Control** panel. A target turns green when the thumb's
