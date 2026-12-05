@@ -2,11 +2,16 @@
 """
 kapandji_animate.py - Replay the recorded Kapandji poses as a smooth animation.
 
-Reads the poses saved by kapandji_manual.py (kapandji_manual/kapandji_manual.json:
-the commands of every actuator at the moment each target was recorded) and moves the
-hand through them in order, 1 to 10. Between two poses the actuator commands follow
-a minimum-jerk profile (smooth start and stop); the simulation runs with physics and
-self-collision, so the actuators drive the joints as in the test.
+Reads the poses saved by kapandji_manual.py (kapandji_manual/kapandji_manual.json) and
+moves the hand through them in order, 1 to 10, following a minimum-jerk profile between
+two poses (smooth start and stop).
+
+By default the joint angles recorded at each target (qpos) are interpolated directly,
+without physics, so every pose is reproduced exactly as it was recorded. With
+--physics, the recorded actuator commands are interpolated instead and the simulation
+runs with gravity and self-collision; the hand then settles where the actuators take
+it, which can differ by a few millimetres from the recorded pose, since the final pose
+depends on the path, the contacts and the sag of the actuators.
 
 By default the hand returns to the neutral pose between two targets ("via home"),
 which avoids the thumb dragging across the fingers; --direct goes straight from one
@@ -44,8 +49,8 @@ def min_jerk(s):
     return 10 * s**3 - 15 * s**4 + 6 * s**5
 
 
-def load_poses(m, path, targets):
-    """Actuator command vectors (rad) for the recorded targets, in order."""
+def load_poses(m, path, targets, use_qpos=True):
+    """Joint states (qpos) or actuator commands (rad) of the recorded targets, in order."""
     with open(path) as f:
         saved = {r["target"]: r for r in json.load(f)}
     poses = []
@@ -56,13 +61,18 @@ def load_poses(m, path, targets):
         r = saved[k]
         if not r.get("valid", True):
             print(f"warning: target {k} was recorded with the back of the thumb; included anyway")
-        ctrl = np.zeros(m.nu)
-        for a in range(m.nu):
-            name = m.actuator(a).name
-            if name not in r["ctrl"]:
-                raise SystemExit(f"actuator {name} missing from target {k} in {path}")
-            ctrl[a] = np.radians(r["ctrl"][name])
-        poses.append((k, ctrl))
+        if use_qpos:
+            vec = np.array(r["qpos"], dtype=float)
+            if vec.shape != (m.nq,):
+                raise SystemExit(f"target {k}: qpos has {vec.size} values, the model has {m.nq}")
+        else:
+            vec = np.zeros(m.nu)
+            for a in range(m.nu):
+                name = m.actuator(a).name
+                if name not in r["ctrl"]:
+                    raise SystemExit(f"actuator {name} missing from target {k} in {path}")
+                vec[a] = np.radians(r["ctrl"][name])
+        poses.append((k, vec))
     if not poses:
         raise SystemExit("no poses to animate")
     return poses
@@ -137,6 +147,8 @@ def main():
     ap.add_argument("--hold", type=float, default=0.8, help="time held at each target (s)")
     ap.add_argument("--start-hold", type=float, default=0.6, help="pause at the start and end (s)")
     ap.add_argument("--direct", action="store_true", help="go straight from target to target")
+    ap.add_argument("--physics", action="store_true",
+                    help="interpolate the actuator commands and simulate, instead of replaying the recorded joint angles")
     ap.add_argument("--no-targets", action="store_true", help="hide the red target spheres")
     ap.add_argument("--loop", action="store_true", help="viewer: repeat until the window is closed")
     ap.add_argument("--gif", metavar="FILE", help="render to a GIF (or .mp4) instead of opening the viewer")
@@ -153,8 +165,9 @@ def main():
     d = mujoco.MjData(m)
     mujoco.mj_resetDataKeyframe(m, d, 0)
     mujoco.mj_forward(m, d)
-    home = np.zeros(m.nu)                        # home pose: every actuator at 0
-    poses = load_poses(m, args.poses, args.targets)
+    kinematic = not args.physics
+    home = d.qpos.copy() if kinematic else np.zeros(m.nu)   # home pose
+    poses = load_poses(m, args.poses, args.targets, use_qpos=kinematic)
     segs, total = timeline(home, poses, args.move, args.hold, args.direct, args.start_hold)
     print(f"{len(poses)} poses, {total:.1f} s of animation")
 
@@ -166,13 +179,21 @@ def main():
             m.site_rgba[sid] = RED
 
     def advance_to(t_target):
-        while d.time < t_target:
-            ctrl, label, reached = command_at(segs, d.time)
-            d.ctrl[:] = ctrl
-            for k, sid in sites.items():
-                m.site_rgba[sid] = GREEN if reached == k else RED
-            mujoco.mj_step(m, d)
-        return command_at(segs, d.time)
+        if kinematic:                            # set the interpolated joint state directly
+            q, label, reached = command_at(segs, t_target)
+            d.qpos[:] = q
+            d.qvel[:] = 0
+            d.time = t_target
+            mujoco.mj_forward(m, d)
+        else:                                    # drive the actuators and simulate
+            while d.time < t_target:
+                ctrl, label, reached = command_at(segs, d.time)
+                d.ctrl[:] = ctrl
+                mujoco.mj_step(m, d)
+            _, label, reached = command_at(segs, d.time)
+        for k, sid in sites.items():
+            m.site_rgba[sid] = GREEN if reached == k else RED
+        return None, label, reached
 
     if args.gif:
         render_gif(m, d, args, advance_to, total)
@@ -204,6 +225,13 @@ def main():
 
 def render_gif(m, d, args, advance_to, total):
     from PIL import Image, ImageDraw, ImageFont
+    if args.gif.lower().endswith(".mp4"):
+        try:
+            import imageio.v2 as iio
+            import imageio_ffmpeg  # noqa: F401  (provides the MP4 encoder)
+        except ImportError:
+            raise SystemExit("saving as MP4 needs imageio and imageio-ffmpeg: "
+                             "pip install imageio imageio-ffmpeg")
     w, h = args.width, args.height
     m.vis.global_.offwidth = max(m.vis.global_.offwidth, w)
     m.vis.global_.offheight = max(m.vis.global_.offheight, h)
@@ -232,7 +260,6 @@ def render_gif(m, d, args, advance_to, total):
     print()
     out = args.gif
     if out.lower().endswith(".mp4"):
-        import imageio.v2 as iio
         iio.mimsave(out, [np.asarray(f) for f in frames], fps=args.fps)
     else:
         frames = [f.convert("P", palette=Image.ADAPTIVE, colors=256) for f in frames]
