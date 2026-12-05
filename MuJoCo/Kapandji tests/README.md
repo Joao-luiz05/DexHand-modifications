@@ -10,19 +10,22 @@ Kapandji test (Kapandji, 1986).
 | `check_contacts.py` | Finds body pairs whose collision hulls overlap at rest or in almost every pose, so that they can be excluded from contact detection after self-collision is enabled. |
 | `kapandji_targets.py` | Places the ten Kapandji target points on the model, on the collision surfaces, and writes a new model with them. |
 | `kapandji_manual.py` | Opens the MuJoCo viewer; you pose the hand with the actuator sliders, and the script detects, records and renders every target the thumb reaches. |
+| `kapandji_animate.py` | Replays the recorded poses as a smooth animation, in the viewer or as a GIF/MP4. |
 
 ## Requirements
 
 - Python 3.9 or newer
 - MuJoCo 3.1.6 or newer (the scripts use `mj_geomDistance`); the results in the thesis were obtained with MuJoCo `<version>`
 - NumPy
-- Pillow (only for the renders)
+- Pillow (only for the renders and GIFs)
+- imageio and imageio-ffmpeg (optional, only to save the animation as MP4)
 
 ```
 pip install -r requirements.txt
 ```
 
-On macOS, run `kapandji_manual.py` with `mjpython` instead of `python`.
+On macOS, run `kapandji_manual.py` and the viewer mode of `kapandji_animate.py` with `mjpython`
+instead of `python`.
 
 ## The model
 
@@ -102,6 +105,46 @@ When the viewer is closed, the results and the score are printed and saved to
 
 Protocol: following Kapandji's original description, the finger that is touched may flex to
 meet the thumb; the wrist stays neutral and the other fingers stay extended.
+
+### 4. Animate the recorded poses
+
+```
+python kapandji_animate.py ../DexHand_model/mjcf/DexHand_kapandji.xml
+python kapandji_animate.py ../DexHand_model/mjcf/DexHand_kapandji.xml --gif kapandji.gif
+```
+
+Reads the poses saved in `kapandji_manual/kapandji_manual.json` (the commands of every
+actuator at the moment each target was recorded) and moves the hand through them in order,
+from position 1 to 10. Between two poses the actuator commands follow a minimum-jerk profile,
+so that each movement starts and stops smoothly; the simulation runs with physics and
+self-collision, as in the test. By default the hand returns to the neutral pose between two
+positions, so that the thumb does not drag across the fingers. While a pose is held, the red
+sphere of its target turns green.
+
+Without `--gif`, the animation plays in the MuJoCo viewer (to watch, or to record with a screen
+recorder). With `--gif`, it is rendered off screen on a black background, with the number of the
+current position in a corner, and saved as a GIF, or as an MP4 if the file name ends in `.mp4`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--poses` | `kapandji_manual/kapandji_manual.json` | poses saved by `kapandji_manual.py` |
+| `--targets` | 1 to 10 | positions to visit, in order |
+| `--move` | 1.2 | duration of each movement (s) |
+| `--hold` | 0.8 | time held at each position (s) |
+| `--start-hold` | 0.6 | pause at the start and at the end (s) |
+| `--direct` | — | go straight from one position to the next, without returning to neutral |
+| `--no-targets` | — | hide the target spheres |
+| `--loop` | — | viewer: repeat until the window is closed |
+| `--gif` | — | output file (`.gif` or `.mp4`) instead of the viewer |
+| `--fps` | 25 | frames per second of the GIF |
+| `--width`, `--height` | 640, 800 | image size (px) |
+| `--distance` | 0.34 | camera distance (m) |
+| `--azimuth`, `--elevation` | palmar view | camera angles (deg) |
+| `--no-label` | — | no position number in the corner |
+
+The full sequence lasts about 33 s (about 21 s with `--direct`). GIFs of this length are large
+(around 10 MB at 400 × 500 px and 15 fps); for presentations, an MP4 is usually 10 to 20 times
+smaller. On headless Linux, set `MUJOCO_GL=egl` before rendering.
 
 ## Limitations
 
