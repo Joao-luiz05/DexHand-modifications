@@ -17,8 +17,11 @@ Keys (click the viewer window first):
   F5  save again every target currently in contact (overwrites its render/pose)
   F6  print the current status of all targets
 
-When you close the viewer, the results are written to kapandji_manual.json and
-kapandji_manual.csv in the output folder, and the score is printed.
+The results (kapandji_manual.json and kapandji_manual.csv, in the output folder) are
+saved every time a target is recorded, and again when the script ends, however it
+ends (closing the window, Ctrl+C). The score is printed at the end. An existing
+kapandji_manual.json is moved to kapandji_manual_previous.json at the start, unless
+--resume is given, in which case its targets are kept and new recordings are added.
 
 Contact rule: the distance is measured from the collision geometry of the thumb's
 distal phalanx to the target point. The face of the thumb is classified from the
@@ -217,18 +220,28 @@ class Shooter:
         save_png(self.r.render(), path)
 
 
-def write_results(mon, out):
+def save_results(mon, out):
+    """Write kapandji_manual.json and .csv with every target recorded so far.
+    Called after each recording, so that nothing is lost if the script is interrupted."""
     os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "kapandji_manual.json"), "w") as f:
+    jpath = os.path.join(out, "kapandji_manual.json")
+    with open(jpath + ".tmp", "w") as f:          # write, then replace: never a half-written file
         json.dump([mon.results[k] for k in sorted(mon.results)], f, indent=2)
-    with open(os.path.join(out, "kapandji_manual.csv"), "w", newline="") as f:
+    os.replace(jpath + ".tmp", jpath)
+    cpath = os.path.join(out, "kapandji_manual.csv")
+    with open(cpath + ".tmp", "w", newline="") as f:
         w = csv.writer(f)
         names = [mon.m.actuator(a).name for a in range(mon.m.nu)]
         w.writerow(["target", "description", "distance_mm", "thumb_part", "valid"] + [n + "_deg" for n in names])
         for k in sorted(mon.results):
             r = mon.results[k]
             w.writerow([k, r["description"], r["distance_mm"], r["thumb_part"], r["valid"]]
-                       + [r["ctrl"][n] for n in names])
+                       + [r["ctrl"].get(n, "") for n in names])
+    os.replace(cpath + ".tmp", cpath)
+
+
+def write_results(mon, out):
+    save_results(mon, out)
     reached = [k for k, r in mon.results.items() if r["valid"]]
     score = max(reached) if reached else 0
     gaps = [k for k in range(1, score) if k not in reached]
@@ -271,6 +284,8 @@ def main():
     ap.add_argument("--hold", type=float, default=0.5,
                     help="seconds a contact must be held before it is recorded (default 0.5)")
     ap.add_argument("--no-render", action="store_true", help="save poses only, no renders")
+    ap.add_argument("--resume", action="store_true",
+                    help="keep the targets already saved in the output folder and add new ones")
     ap.add_argument("--render-saved", action="store_true",
                     help="re-render the poses saved in the output folder and exit")
     ap.add_argument("--cam-distance", type=float, default=0.25)
@@ -288,6 +303,16 @@ def main():
     mujoco.mj_forward(m, d)
     mon = Monitor(m, d, args)                            # exits early if the model lacks the targets
     os.makedirs(args.out, exist_ok=True)
+    previous = os.path.join(args.out, "kapandji_manual.json")
+    if os.path.exists(previous):
+        if args.resume:
+            with open(previous) as f:
+                mon.results = {r["target"]: r for r in json.load(f)}
+            print(f"Resuming: {len(mon.results)} target(s) loaded from {previous}")
+        else:
+            backup = os.path.join(args.out, "kapandji_manual_previous.json")
+            os.replace(previous, backup)
+            print(f"Previous results moved to {backup} (use --resume to continue them instead)")
     sites = {k: t["site"] for k, t in mon.test.targets.items()}
     for s in sites.values():
         m.site_rgba[s] = RED
@@ -310,6 +335,15 @@ def main():
     print("Pose the hand with the sliders in the 'Control' panel. Targets turn green when reached.")
     print("F5: save again the targets currently in contact   F6: print status   close the window to finish\n")
 
+    try:
+        run_viewer(m, d, args, mon, sites, shooter, requests, on_key)
+    except KeyboardInterrupt:
+        print("\nInterrupted.")
+    finally:
+        write_results(mon, args.out)
+
+
+def run_viewer(m, d, args, mon, sites, shooter, requests, on_key):
     with mujoco.viewer.launch_passive(m, d, key_callback=on_key) as v:
         with v.lock():
             v.opt.sitegroup[5] = 1                       # show the targets
@@ -333,6 +367,11 @@ def main():
                     mon.snapshot(k, dist, part)
                     note = "" if part != "back" else "  WARNING: back of the thumb (not counted)"
                     print(f"Target {k} recorded: {DESCRIPTIONS[k]}  ({dist * 1000:.2f} mm, {part}){note}")
+                    try:
+                        save_results(mon, args.out)
+                        print(f"  pose saved: {os.path.join(args.out, 'kapandji_manual.json')}")
+                    except OSError as e:
+                        print(f"  could not save the results ({e})")
                     if shooter:
                         cam = mujoco.MjvCamera()
                         cam.type, cam.lookat[:] = v.cam.type, v.cam.lookat
@@ -354,8 +393,6 @@ def main():
             dt = m.opt.timestep - (time.time() - t0)
             if dt > 0:
                 time.sleep(dt)
-
-    write_results(mon, args.out)
 
 
 if __name__ == "__main__":

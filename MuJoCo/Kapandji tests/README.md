@@ -91,8 +91,11 @@ distal phalanx comes within 2 mm of it; if the contact is held for 0.5 s, the sc
 the distance, the face of the thumb that faces the target (tip, pad, side or back — the back is
 reported but not counted), the actuator commands and a render of the current view. Keys:
 **F5** records again the targets currently in contact, **F6** prints the status of all targets.
-When the viewer is closed, the results and the score are printed and saved to
-`kapandji_manual/kapandji_manual.json` and `.csv`.
+The results are saved to `kapandji_manual/kapandji_manual.json` and `.csv` every time a target
+is recorded, and again when the script ends, however it ends (closing the viewer or Ctrl+C);
+the score is printed at the end. At the start of a new run, an existing
+`kapandji_manual.json` is moved to `kapandji_manual_previous.json`; with `--resume`, its targets
+are kept instead, and new recordings are added to them.
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -102,6 +105,7 @@ When the viewer is closed, the results and the score are printed and saved to
 | `--out` | `kapandji_manual` | output folder |
 | `--no-render` | — | record poses without renders |
 | `--render-saved` | — | re-render the poses saved in the output folder, without the viewer |
+| `--resume` | — | keep the targets already saved in the output folder and add new ones |
 
 Protocol: following Kapandji's original description, the finger that is touched may flex to
 meet the thumb; the wrist stays neutral and the other fingers stay extended.
