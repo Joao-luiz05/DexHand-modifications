@@ -15,7 +15,7 @@ its motions (Chapter 4, *Workspace envelope analysis*).
 ## Requirements
 
 - Python 3.9 or newer
-- MuJoCo 3.1.6 or newer (the script uses `mj_geomDistance`); the results in the thesis were obtained with MuJoCo `<version>`
+- MuJoCo 3.1.6 or newer (the script uses `mj_geomDistance`); the results in the thesis were obtained with MuJoCo 3.14.0
 - NumPy
 - SciPy (gap filling and convex hulls — without it, volumes are underestimated)
 - Matplotlib (projections)
@@ -46,7 +46,7 @@ interpenetrate are discarded.
 
 ## Workflow
 
-All commands are run from this folder (`MuJoCo/Workspace tests`).
+All commands are run from this folder (`MuJoCo/Workspace`).
 
 ### 1. Volumes
 
