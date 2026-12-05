@@ -15,7 +15,7 @@ Kapandji test (Kapandji, 1986).
 ## Requirements
 
 - Python 3.9 or newer
-- MuJoCo 3.1.6 or newer (the scripts use `mj_geomDistance`); the results in the thesis were obtained with MuJoCo `<version>`
+- MuJoCo 3.1.6 or newer (the scripts use `mj_geomDistance`); the results in the thesis were obtained with MuJoCo 3.14.0
 - NumPy
 - Pillow (only for the renders and GIFs)
 - imageio and imageio-ffmpeg (optional, only to save the animation as MP4)
@@ -117,13 +117,16 @@ python kapandji_animate.py ../DexHand_model/mjcf/DexHand_kapandji.xml
 python kapandji_animate.py ../DexHand_model/mjcf/DexHand_kapandji.xml --gif kapandji.gif
 ```
 
-Reads the poses saved in `kapandji_manual/kapandji_manual.json` (the commands of every
-actuator at the moment each target was recorded) and moves the hand through them in order,
-from position 1 to 10. Between two poses the actuator commands follow a minimum-jerk profile,
-so that each movement starts and stops smoothly; the simulation runs with physics and
-self-collision, as in the test. By default the hand returns to the neutral pose between two
-positions, so that the thumb does not drag across the fingers. While a pose is held, the red
-sphere of its target turns green.
+Reads the poses saved in `kapandji_manual/kapandji_manual.json` (the joint angles of the hand
+at the moment each target was recorded) and moves the hand through them in order, from
+position 1 to 10. Between two poses the joint angles follow a minimum-jerk profile, so that each
+movement starts and stops smoothly, and every pose is reproduced exactly as it was recorded.
+By default the hand returns to the neutral pose between two positions, so that the thumb does
+not cross the fingers on the way. While a pose is held, the red sphere of its target turns green.
+
+With `--physics`, the actuator commands are interpolated instead and the simulation runs with
+physics and self-collision, as in the test. The hand then settles where the controllers take it,
+which can differ from the recorded pose by a few millimetres.
 
 Without `--gif`, the animation plays in the MuJoCo viewer (to watch, or to record with a screen
 recorder). With `--gif`, it is rendered off screen on a black background, with the number of the
@@ -137,6 +140,7 @@ current position in a corner, and saved as a GIF, or as an MP4 if the file name 
 | `--hold` | 0.8 | time held at each position (s) |
 | `--start-hold` | 0.6 | pause at the start and at the end (s) |
 | `--direct` | — | go straight from one position to the next, without returning to neutral |
+| `--physics` | — | replay the actuator commands with physics instead of the recorded joint angles |
 | `--no-targets` | — | hide the target spheres |
 | `--loop` | — | viewer: repeat until the window is closed |
 | `--gif` | — | output file (`.gif` or `.mp4`) instead of the viewer |
@@ -147,7 +151,7 @@ current position in a corner, and saved as a GIF, or as an MP4 if the file name 
 | `--no-label` | — | no position number in the corner |
 
 The full sequence lasts about 33 s (about 21 s with `--direct`). GIFs of this length are large
-(around 10 MB at 400 × 500 px and 15 fps); for presentations, an MP4 is usually 10 to 20 times
+(around 12 MB at 400 × 500 px and 15 fps); for presentations, an MP4 is usually 10 to 20 times
 smaller. On headless Linux, set `MUJOCO_GL=egl` before rendering.
 
 ## Limitations
