@@ -24,6 +24,7 @@ Simulations also make it possible to evaluate the mechanism before committing to
   * `DexHand_model/` - the MJCF model of the hand (`mjcf/DexHand.xml`) and its meshes, built from a SolidWorks assembly of the DexHand and corrected as described in Chapter 4 of the thesis
   * `Kapandji tests/` - scripts that place the ten target points of the Kapandji test of thumb opposition on the model, record in the MuJoCo viewer which ones the thumb reaches, and replay the recorded poses as an animation
   * `Workspace/` - scripts that measure the volume of space reachable by each fingertip, by the whole hand and by the thumb together with each finger, and render the motions of the hand
+  * `Gesture control/` - a program that moves the simulated hand with the user's own hand, tracked by a webcam with MediaPipe
 
 Each folder has its own README with requirements and instructions.
 
